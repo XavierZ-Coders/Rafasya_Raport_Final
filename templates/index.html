@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sistem Rapor Sekolah</title>
+</head>
+<body>
+
+<h2>Input Nilai Siswa</h2>
+
+<form method="post" action="/tambah">
+    NIS:
+    <select name="nis" required>
+        {% for s in siswa %}
+        <option value="{{ s.rafasya_nis }}">
+            {{ s.rafasya_nis }} - {{ s.rafasya_nama }} ({{ s.rafasya_kelas }})
+        </option>
+        {% endfor %}
+    </select><br><br>
+
+    Mapel:
+    <select name="id_mapel" required>
+        {% for m in mapel %}
+        <option value="{{ m.rafasya_id_mapel }}">
+            {{ m.rafasya_nama_mapel }}
+        </option>
+        {% endfor %}
+    </select><br><br>
+
+    Semester:
+    <select name="semester">
+        <option value="1">Ganjil</option>
+        <option value="2">Genap</option>
+    </select><br><br>
+
+    Tahun Ajaran:
+    <select name="tahun">
+        <option>2024/2025</option>
+    </select><br><br>
+
+    Tugas: <input name="tugas" required><br>
+    UTS: <input name="uts" required><br>
+    UAS: <input name="uas" required><br><br>
+
+    <button>Simpan Nilai</button>
+</form>
+
+<hr>
+
+<h2>Data Nilai</h2>
+
+<form method="get">
+    <input type="text" name="nama" placeholder="Cari nama siswa">
+    <button>Cari</button>
+</form>
+
+<table border="1" cellpadding="5">
+<tr>
+    <th>Nama</th>
+    <th>Kelas</th>
+    <th>Mapel</th>
+    <th>Nilai Akhir</th>
+    <th>Predikat</th>
+    <th>Aksi</th>
+</tr>
+
+{% for n in data %}
+<tr>
+    <td>{{ n.rafasya_nama }}</td>
+    <td>{{ n.rafasya_kelas }}</td>
+    <td>{{ n.rafasya_nama_mapel }}</td>
+    <td>{{ n.rafasya_nilai_akhir }}</td>
+    <td>{{ n.rafasya_deskripsi }}</td>
+    <td>
+        <a href="/edit/{{ n.rafasya_id_nilai }}">Edit</a>
+        <form action="/hapus/{{ n.rafasya_id_nilai }}" method="post" style="display:inline;">
+            <button onclick="return confirm('Hapus data?')">Hapus</button>
+        </form>
+        <a href="/rapor/{{ n.rafasya_nis }}">Cetak</a>
+    </td>
+</tr>
+{% endfor %}
+</table>
+
+</body>
+</html>

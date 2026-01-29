@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Nilai</title>
+</head>
+<body>
+
+<h2>Edit Nilai</h2>
+
+<form method="post" action="/update">
+    <input type="hidden" name="id_nilai" value="{{ data.rafasya_id_nilai }}">
+
+    Tugas: <input name="tugas" value="{{ data.rafasya_nilai_tugas }}"><br>
+    UTS: <input name="uts" value="{{ data.rafasya_nilai_uts }}"><br>
+    UAS: <input name="uas" value="{{ data.rafasya_nilai_uas }}"><br><br>
+
+    <button>Update</button>
+</form>
+
+</body>
+</html>
